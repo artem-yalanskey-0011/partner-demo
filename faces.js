@@ -33,4 +33,12 @@ function face(code) {
   ${cut.front ? `<path d="${cut.front}" fill="${hair}"/>` : ""}
   ${g ? `<g fill="#fff" fill-opacity=".2" stroke="#2a2a2a" stroke-width="1.100"><circle cx="27" cy="27.700" r="4"/><circle cx="37" cy="27.700" r="4"/><path d="M31 27.300H33"/></g>` : ""}`;
 }
-const avatar = (code, cls = "") => `<svg class="ava ${cls}" viewBox="0 0 64 64" aria-hidden="true">${face(code)}</svg>`;
+// Портрет партнёра: знак компании, своя фотография, приглашение без анкеты или рисунок
+const isPhoto = v => typeof v === "string" && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v);
+function portrait(p) {
+  const pic = p.org ? "icon-192.png" : isPhoto(p.photo) ? p.photo : "";
+  if (pic) return `<rect width="64" height="64" fill="#fff"/><image href="${pic}" width="64" height="64" preserveAspectRatio="xMidYMid slice"/>`;
+  if (p.invited) return `<rect width="64" height="64" fill="#fff"/><path d="M17 23H47V43H17ZM17 24L32 35L47 24" fill="none" stroke="#6b6f80" stroke-width="2" stroke-linejoin="round"/>`;
+  return face(p.face);
+}
+const avatar = p => `<svg class="ava" viewBox="0 0 64 64" aria-hidden="true">${portrait(p)}</svg>`;

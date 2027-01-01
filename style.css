@@ -55,3 +55,9 @@ fieldset{border:0;padding:0;margin:0}.choice{display:flex;gap:10px;align-items:c
 .bit{position:absolute;top:30%;left:50%;width:8px;height:12px;animation:fly 1.300s cubic-bezier(.1,.7,.3,1) both;pointer-events:none}@keyframes fly{from{transform:none;opacity:1}to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
 #toast{position:fixed;left:16px;right:16px;bottom:84px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#000;color:#fff;padding:11px 16px;border-radius:4px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}#toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.bit,.pulse{display:none}#toast{transition:none}}
+.node.wait .track{stroke-dasharray:5 5;stroke:#8a8d9b;stroke-width:2}
+.pick>div{flex:1}.pick .file{position:relative;text-align:center;margin:0;color:var(--navy);display:grid;place-items:center}.file input{position:absolute;inset:0;opacity:0;min-height:0;height:100%;margin:0;cursor:pointer}.file:focus-within{outline:2px solid var(--gold-ink);outline-offset:2px}
+.link{min-height:44px;color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 10px}a.btn{text-decoration:none;text-align:center;display:grid;place-items:center}
+.note{font-size:14px;color:var(--mute);margin-top:12px}.consent{align-items:flex-start;font-size:14px;margin-top:18px}.consent input{flex:none;margin-top:1px}
+.code{font-size:30px;font-weight:700;letter-spacing:.08em;text-align:center;color:var(--navy);background:var(--sand);border-radius:8px;padding:16px 8px;margin-bottom:14px}
