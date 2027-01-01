@@ -7,7 +7,7 @@ const ERRORS = {
   bad_inviter: "Этого пригласившего выбрать нельзя", number_taken: "Этот номер уже занят", too_many: "Слишком много приглашений ждут анкеты", bad_code: "Код не подошёл или устарел",
   invalid_credentials: "Почта или пароль не подошли", offline: "Нет связи с базой. Проверьте интернет"
 };
-const fail = code => Object.assign(new Error(ERRORS[code] ?? "Не получилось. Попробуйте ещё раз"), { code });
+const fail = code => Object.assign(new Error(tr(ERRORS[code] ?? "Не получилось. Попробуйте ещё раз")), { code });
 const adminSession = () => { try { return JSON.parse(localStorage.getItem(ADMIN_KEY)); } catch { return null; } };
 const hasSession = () => Boolean(adminSession() || localStorage.getItem(TOKEN_KEY));
 
